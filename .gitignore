@@ -115,3 +115,7 @@ tests/*.log
 tests/*.trs
 /tests/init.sh
 vc-dwim-log-*
+
+# WASI build (build-diffutils-wasi.sh)
+/.tarball-version
+/build-wasip2/
