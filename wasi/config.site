@@ -1,0 +1,29 @@
+# Answers for configure tests that have to run a program, which a cross build
+# cannot do. Without an answer gnulib assumes that the libc function is broken
+# and replaces it. Except for the first two, each value is the result of the
+# same test, run with the shared sysroot under wasmtime.
+
+# A cross build stops at this test when it has no answer. The test needs an
+# ISO-8859-1 locale. The libc has none, and gnulib then assumes "yes" too.
+gl_cv_func_strcasecmp_works=yes
+
+# A guest cannot start the pr program. Without a name for it, diff rejects -l
+# (--paginate) with a clear message.
+ac_cv_path_PR_PROGRAM=
+
+# diff -r opens and examines each entry relative to its directory: use the
+# plain libc calls.
+gl_cv_func_fdopendir_works=yes
+gl_cv_func_open_directory_works=yes
+gl_cv_func_stat_file_slash=yes
+gl_cv_func_lstat_dereferences_slashed_symlink=yes
+gl_cv_func_readlink_trailing_slash=yes
+gl_cv_func_readlink_truncate=yes
+
+# Both programs search with memchr(). The options that ignore case or white
+# space decode each character, and side by side output needs its width.
+gl_cv_func_memchr_works=yes
+gl_cv_func_mbrtoc32_C_locale_sans_EILSEQ=yes
+gl_cv_func_mbrtoc32_utf8_locale_works=yes
+gl_cv_func_mbrtowc_C_locale_sans_EILSEQ=yes
+gl_cv_func_wcwidth_works=yes
